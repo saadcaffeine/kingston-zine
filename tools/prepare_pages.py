@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Turn the hand-held photos in photos/ into flat, evenly lit pages in docs/pages/.
+"""Turn the hand-held photos in docs/photos/ into flat, evenly lit pages in docs/pages/.
 
     pip install opencv-python-headless numpy
     python3 tools/prepare_pages.py
@@ -49,7 +49,7 @@ PANELS = {
 
 
 def flatten(spec):
-    img = cv2.imread(str(ROOT / "photos" / f"IMG_{spec['photo']}.jpg"))
+    img = cv2.imread(str(ROOT / "docs" / "photos" / f"IMG_{spec['photo']}.jpg"))
     h = round(H * spec.get("rows", 1))
     M = cv2.getPerspectiveTransform(np.float32(spec["quad"]),
                                     np.float32([(0, 0), (W, 0), (W, h), (0, h)]))

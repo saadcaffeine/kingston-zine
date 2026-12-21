@@ -44,8 +44,8 @@ header {
   padding: 8px 16px;
 }
 h1 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
-#open-text {
-  flex: none;
+#links { flex: none; display: flex; gap: 8px; }
+#links button {
   padding: 0 4px;
   background: none;
   color: inherit;
@@ -143,8 +143,20 @@ dialog li { padding: 10px 0; }
 dialog a { color: inherit; font-weight: 700; }
 dialog li p { margin: 2px 0 0; }
 dialog :focus-visible { outline-color: var(--ink); }
-#close-text { flex: none; }
+dialog > button { flex: none; }
+#photos { overflow-y: auto; margin-bottom: 16px; }
+#photos p { margin: 0 0 16px; }
+figure { margin: 0 0 24px; }
+figure img { display: block; width: 100%; height: auto; background: rgb(38 24 32 / .12); }
+figcaption { padding-top: 6px; font-weight: 600; }
+/* Without JavaScript the photos simply follow the pages */
+html:not(.reader) #sources { display: block; position: static; max-height: none; margin: 0 auto 32px; }
+html:not(.reader) #close-sources { display: none; }
 
+@media (max-width: 520px) {
+  header { display: block; padding-bottom: 0; }
+  #links { margin-left: -4px; gap: 12px; }
+}
 /* Phones held sideways: give the height to the book */
 @media (max-height: 520px) {
   header { padding-block: 0; }

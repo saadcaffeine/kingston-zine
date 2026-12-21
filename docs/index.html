@@ -24,7 +24,10 @@
 
 <header>
   <h1>A Day in the Life of Kingston the Cat</h1>
-  <button id="open-text" type="button" hidden>Read as text</button>
+  <div id="links" hidden>
+    <button id="open-text" type="button">Read as text</button>
+    <button id="open-sources" type="button">View sources</button>
+  </div>
 </header>
 
 <!-- The pages are plain HTML, so the zine still reads top to bottom without JavaScript.
@@ -83,6 +86,50 @@
   <h2 id="text-title">The zine in words</h2>
   <ol id="text-list"></ol>
   <button id="close-text" type="button">Close</button>
+</dialog>
+
+<dialog id="sources" aria-labelledby="sources-title">
+  <h2 id="sources-title">Original photos</h2>
+  <div id="photos" tabindex="0" role="group" aria-labelledby="sources-title">
+    <p>The paper zine, as photographed. The pages in the reader were straightened and cleaned up from these.</p>
+    <figure>
+      <img src="photos/IMG_2717.jpg" width="900" height="1200" loading="lazy" alt="Photo of the paper zine held in one hand: Cover">
+      <figcaption>Cover</figcaption>
+    </figure>
+    <figure>
+      <img src="photos/IMG_2718.jpg" width="900" height="1200" loading="lazy" alt="Photo of the paper zine held in one hand: 6:00 and 7:00 am">
+      <figcaption>6:00 and 7:00 am</figcaption>
+    </figure>
+    <figure>
+      <img src="photos/IMG_2719.jpg" width="900" height="1200" loading="lazy" alt="Photo of the paper zine held in one hand: 8:00 am">
+      <figcaption>8:00 am</figcaption>
+    </figure>
+    <figure>
+      <img src="photos/IMG_2720.jpg" width="900" height="1200" loading="lazy" alt="Photo of the paper zine held in one hand: Good morning, Kingston!">
+      <figcaption>Good morning, Kingston!</figcaption>
+    </figure>
+    <figure>
+      <img src="photos/IMG_2721.jpg" width="900" height="1200" loading="lazy" alt="Photo of the paper zine held in one hand: 9:00 am">
+      <figcaption>9:00 am</figcaption>
+    </figure>
+    <figure>
+      <img src="photos/IMG_2722.jpg" width="900" height="1200" loading="lazy" alt="Photo of the paper zine held in one hand: 10:20 am, unfolded">
+      <figcaption>10:20 am, unfolded</figcaption>
+    </figure>
+    <figure>
+      <img src="photos/IMG_2723.jpg" width="900" height="1200" loading="lazy" alt="Photo of the paper zine held in one hand: 10:40 am">
+      <figcaption>10:40 am</figcaption>
+    </figure>
+    <figure>
+      <img src="photos/IMG_2724.jpg" width="900" height="1200" loading="lazy" alt="Photo of the paper zine held in one hand: 11:00 am">
+      <figcaption>11:00 am</figcaption>
+    </figure>
+    <figure>
+      <img src="photos/IMG_2725.jpg" width="900" height="1200" loading="lazy" alt="Photo of the paper zine held in one hand: 12:00 pm, unfolded">
+      <figcaption>12:00 pm, unfolded</figcaption>
+    </figure>
+  </div>
+  <button id="close-sources" type="button">Close</button>
 </dialog>
 
 <script src="vendor/page-flip-2.0.7.js"></script>

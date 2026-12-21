@@ -22,12 +22,12 @@ To try it locally: `python3 -m http.server 8000 -d docs`, then open http://local
 | `docs/pages/` | Cleaned page images, made by the script below |
 | `docs/vendor/` | [page-flip](https://github.com/Nodlik/StPageFlip) 2.0.7 (MIT), kept locally so nothing loads from a CDN |
 | `docs/fonts/` | Familjen Grotesk (OFL) |
-| `photos/` | The original photos |
+| `docs/photos/` | The original photos, shown under "View sources" |
 | `tools/prepare_pages.py` | Turns the photos into flat, evenly lit pages |
 
 ## Replace a page
 
-Put the new photo or scan in `photos/`, update that page's corners in `tools/prepare_pages.py`, and empty its `hide` list if no fingers are in the shot. Then:
+Put the new photo or scan in `docs/photos/`, update that page's corners in `tools/prepare_pages.py`, and empty its `hide` list if no fingers are in the shot. Then:
 
 ```bash
 pip install opencv-python-headless numpy

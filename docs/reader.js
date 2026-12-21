@@ -30,7 +30,7 @@
   });
 
   root.classList.add("reader");
-  for (const id of ["open-text", "again", "status", "controls"]) $(id).hidden = false;
+  for (const id of ["links", "again", "status", "controls"]) $(id).hidden = false;
 
   const buttons = pages.map((page, i) => {
     const b = document.createElement("button");
@@ -183,7 +183,7 @@
   $("again").onclick = () => go(0);
   addEventListener("hashchange", () => { const i = fromHash(); if (i >= 0) go(i); });
   addEventListener("keydown", (e) => {
-    if ($("text").open || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (document.querySelector("dialog[open]") || e.altKey || e.ctrlKey || e.metaKey) return;
     const onButton = e.target.closest?.("button, a");
     if (e.key === "ArrowRight" || e.key === "PageDown") next();
     else if (e.key === "ArrowLeft" || e.key === "PageUp") prev();
@@ -204,11 +204,14 @@
     }
   }, { capture: true, passive: true });
 
-  // ---- Text version ----
-  const text = $("text");
-  $("open-text").onclick = () => text.showModal();
-  $("close-text").onclick = () => text.close();
-  text.onclick = (e) => { if (e.target === text || e.target.closest("a")) text.close(); };
+  // ---- Text version and original photos ----
+  for (const id of ["text", "sources"]) {
+    const dialog = $(id);
+    $("open-" + id).onclick = () => dialog.showModal();
+    $("close-" + id).onclick = () => dialog.close();
+    // A click on the backdrop, or on a link to a page, closes it.
+    dialog.onclick = (e) => { if (e.target === dialog || e.target.closest("a")) dialog.close(); };
+  }
 
   // ---- Resizing and rotating ----
   let lastSize = "";
