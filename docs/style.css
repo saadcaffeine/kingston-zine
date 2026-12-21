@@ -1,0 +1,158 @@
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("fonts/familjen-grotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  --desk: #a8a8a8;       /* background */
+  --ink: #261820;
+  --text: var(--ink);
+  --paper: #ceb8de;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--desk);
+  color: var(--text);
+  font: 500 16px/1.4 "Familjen Grotesk", system-ui, sans-serif;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 8px 16px;
+}
+h1 { margin: 0; font-size: 17px; line-height: 1.2; font-weight: 600; text-wrap: balance; }
+#open-text {
+  flex: none;
+  padding: 0 4px;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Without JavaScript: one long strip of pages */
+.page { background: var(--paper); }
+.page img { display: block; width: 100%; height: auto; }
+html:not(.reader) #book { width: min(92vw, 520px); margin: 0 auto 32px; }
+html:not(.reader) .page { margin-bottom: 20px; }
+.back { display: grid; align-content: center; justify-items: center; gap: 20px; min-height: 200px; color: var(--ink); }
+.back p { margin: 0; font-size: 34px; font-weight: 600; }
+
+/* Reader */
+.reader, .reader body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+.reader body { height: 100dvh; display: flex; flex-direction: column; }
+.reader #stage { flex: 1; min-height: 0; padding: 4px 16px 20px; display: grid; justify-items: center; align-items: center; }
+#table { position: relative; transform-origin: 50% 0; transition: transform .55s cubic-bezier(.3, .8, .3, 1); }
+.reader #book .page { overflow: hidden; }
+.reader #book .page img { height: 100%; object-fit: fill; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.reader .page::after {      /* shading into the spine */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(38 24 32 / .17), rgb(38 24 32 / 0) 8%);
+}
+.reader .page:nth-child(even)::after { scale: -1 1; }
+.reader .stf__wrapper { height: 100%; }
+.reader .back { min-height: 0; }
+.reader .stf__item.back[style*="display: block"] { display: grid !important; }
+
+#flap {
+  position: absolute;
+  top: 100%;
+  transform-origin: 50% 0;
+  transform: perspective(1600px) rotateX(-178deg);
+  backface-visibility: hidden;
+  transition: transform .75s cubic-bezier(.35, .1, .25, 1);
+  cursor: pointer;
+}
+#flap::after {            /* the crease */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(38 24 32 / .2), rgb(38 24 32 / 0) 9%);
+}
+#flap img { display: block; width: 100%; height: 100%; }
+.unfolded #flap { transform: perspective(1600px) rotateX(0deg); }
+.unfolded #book { pointer-events: none; }
+
+#unfold { position: absolute; top: 100%; translate: -50% -50%; z-index: 3; white-space: nowrap; }
+.unfolded #unfold { translate: -50% 0; transform-origin: 50% 0; margin-top: 6px; }
+
+#status { margin: 0; padding: 8px 16px 6px; min-height: 36px; text-align: center; }
+
+#controls { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 4px 12px 12px; }
+#prev, #next { flex: none; width: 48px; height: 48px; padding: 0; display: grid; place-items: center; }
+#prev:disabled, #next:disabled { opacity: .35; cursor: default; }
+#controls svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+#strip { display: flex; gap: 6px; min-width: 0; padding: 4px; overflow-x: auto; scrollbar-width: none; }
+#strip::-webkit-scrollbar { display: none; }
+#strip button {
+  flex: none;
+  width: 48px;
+  min-height: 0;
+  padding: 3px;
+  background: none;
+  color: inherit;
+  font-size: 13px;
+  line-height: 1.5;
+}
+#strip button:focus-visible { outline-offset: -1px; }
+#strip .thumb { display: block; width: 100%; aspect-ratio: 900 / 1273; background: var(--paper) center / cover; }
+#strip [aria-current] { background: var(--ink); color: #fff; }
+
+dialog {
+  width: min(92vw, 620px);
+  max-height: 86dvh;
+  padding: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: contain;
+}
+dialog[open] { display: flex; flex-direction: column; align-items: start; }
+dialog::backdrop { background: rgb(38 24 32 / .6); }
+dialog h2 { margin: 0 0 12px; font-size: 24px; }
+dialog ol { margin: 0 0 16px; padding: 0; overflow-y: auto; list-style: none; }
+dialog li { padding: 10px 0; }
+dialog a { color: inherit; font-weight: 700; }
+dialog li p { margin: 2px 0 0; }
+dialog :focus-visible { outline-color: var(--ink); }
+#close-text { flex: none; }
+
+/* Phones held sideways: give the height to the book */
+@media (max-height: 520px) {
+  header { padding-block: 0; }
+  #strip .thumb, #status { display: none !important; }
+  #strip button { width: auto; min-height: 44px; padding: 0 8px; }
+  #controls { padding-block: 0 4px; }
+  .reader #stage { padding-block: 0 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Day in the Life of Kingston the Cat</title>
+<meta name="description" content="A hand-drawn zine about one cat's morning, from 6 am (asleep) to noon (one with the universe).">
+<meta name="claude:search" content="A page-turning reader for a hand-drawn zine about a moustached cat's morning. Swipe, drag a corner or tap a time to turn the lilac paper pages, and unfold the two long pages. The background is a plain neutral grey. Also a flipbook, comic or picture book.">
+<meta name="theme-color" content="#a8a8a8">
+<!-- Link previews need full addresses. Change these three if the site moves. -->
+<link rel="canonical" href="https://saadcaffeine.github.io/kingston-zine/">
+<meta property="og:url" content="https://saadcaffeine.github.io/kingston-zine/">
+<meta property="og:image" content="https://saadcaffeine.github.io/kingston-zine/share.jpg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A Day in the Life of Kingston the Cat">
+<meta property="og:description" content="A hand-drawn zine about one cat's morning.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" as="font" type="font/woff2" href="fonts/familjen-grotesk.woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>A Day in the Life of Kingston the Cat</h1>
+  <button id="open-text" type="button" hidden>Read as text</button>
+</header>
+
+<!-- The pages are plain HTML, so the zine still reads top to bottom without JavaScript.
+     data-slug: link to the page (#9am). data-label: name in the strip. -->
+<main id="stage">
+  <div id="table">
+    <div id="book">
+      <div class="page" data-slug="cover" data-label="Cover" data-title="Cover">
+        <img src="pages/01-cover.webp" width="900" height="1273" alt="Cover. A Day in the Life of Kingston the Cat. A moustached, goateed cat sits with his tail curled round him and gives a disinterested meow.">
+      </div>
+      <div class="page" data-slug="6am" data-label="6:00" data-title="6 and 7 am, asleep">
+        <img src="pages/02-asleep.webp" width="900" height="1273" alt="6:00 am, asleep. Kingston is curled up: zzz, mew mew mew. 7:00 am, still asleep? He has turned over: zzz, mew mew mew.">
+      </div>
+      <div class="page" data-slug="8am" data-label="8:00" data-title="8 am, still asleep?!">
+        <img src="pages/03-beep.webp" width="900" height="1273" alt="8:00 am, still asleep?! Kingston sprawls on his back, mouth open, surrounded by Zs. Below him an alarm clock blares: beep, beep, beep.">
+      </div>
+      <div class="page" data-slug="awake" data-label="Awake" data-title="Good morning, Kingston!">
+        <img src="pages/04-good-morning.webp" width="900" height="1273" alt="Good morning Kingston! He stares ahead, wide-eyed. Meow? (Dazed.)">
+      </div>
+      <div class="page" data-slug="9am" data-label="9:00" data-title="9 am, cat-stache maintenance">
+        <img src="pages/05-cat-stache.webp" width="900" height="1273" alt="9:00 am, cat-stache maintenance. Kingston brushes his moustache in the bathroom mirror, eyes closed, very pleased.">
+      </div>
+      <div class="page" data-slug="10-20am" data-label="10:20" data-title="10:20 am, light breakfast?">
+        <img src="pages/06-breakfast.webp" width="900" height="1273" alt="10:20 am, light breakfast? Kingston sits at the head of a long table set with a whole fish, two heaped bowls and an octopus.">
+        <img class="foldout" src="pages/06-breakfast-foldout.webp" width="900" height="764" alt="Unfolded, the table keeps going: a row of eight long snacks and a round dish of cubes.">
+      </div>
+      <div class="page" data-slug="10-40am" data-label="10:40" data-title="10:40 am, coooffeee time">
+        <img src="pages/07-coffee.webp" width="900" height="1273" alt="10:40 am, coooffeee time (even for cats). Kingston peeks over the counter, purring, at a mug filling under the coffee machine.">
+      </div>
+      <div class="page" data-slug="11am" data-label="11:00" data-title="11 am, a word with the neighbour">
+        <img src="pages/08-neighbour.webp" width="900" height="1273" alt="11:00 am, tell the neighbour to stay off the catnip for the 500th time. Kingston leans over his balcony: meow, meow. Across the way a blissful cat sits in a cloud of smoke: mmmmmm.">
+      </div>
+      <div class="page" data-slug="noon" data-label="12:00" data-title="12 pm, become one with the universe">
+        <img src="pages/09-universe.webp" width="900" height="1273" alt="12:00 pm. Kingston floats, eyes half closed, with orbits circling his body like an atom.">
+        <img class="foldout" src="pages/09-universe-foldout.webp" width="900" height="1273" alt="Unfolded, his paws dangle above a great sweeping tail. Become one with the universe.">
+      </div>
+      <div class="page back" data-slug="end" data-label="End" data-title="The end">
+        <p>The end</p>
+        <button id="again" type="button" hidden>Read it again</button>
+      </div>
+    </div>
+    <div id="flap" hidden></div>
+    <button id="unfold" type="button" hidden>Unfold</button>
+  </div>
+</main>
+
+<p id="status" aria-live="polite" hidden>Swipe or tap to turn the page</p>
+
+<nav id="controls" aria-label="Pages" hidden>
+  <button id="prev" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8"/></svg></button>
+  <div id="strip"></div>
+  <button id="next" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button>
+</nav>
+
+<dialog id="text" aria-labelledby="text-title">
+  <h2 id="text-title">The zine in words</h2>
+  <ol id="text-list"></ol>
+  <button id="close-text" type="button">Close</button>
+</dialog>
+
+<script src="vendor/page-flip-2.0.7.js"></script>
+<script src="reader.js"></script>
+</body>
+</html>
