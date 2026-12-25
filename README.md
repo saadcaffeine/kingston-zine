@@ -4,14 +4,15 @@
 
 A hand-drawn zine about one cat's morning, as a page-turning book for phones and computers.
 
-## Publish it
+## Run locally
 
-1. Create a GitHub repository called `kingston-zine` and push this folder to `main`.
-2. Open **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/docs`.
+There is no build step. Served via GitHub Pages from `main` / `/docs`:
 
-There is no build step. If you use another repository name or a custom domain, change the address above and the three addresses near the top of `docs/index.html` (they are only used for link previews).
+```bash
+python3 -m http.server 8000 -d docs
+```
 
-To try it locally: `python3 -m http.server 8000 -d docs`, then open http://localhost:8000.
+Then open http://localhost:8000. If hosting at a different URL or custom domain, update the link above and the three metadata URLs near the top of `docs/index.html` (used for link previews).
 
 ## What is where
 
